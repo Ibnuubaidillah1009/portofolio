@@ -28,11 +28,15 @@ export default function SkillMarquee() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div className="marquee relative overflow-hidden" data-paused={paused}>
-      <div className="bg-white py-6">
+    <section
+      aria-label="Skills"
+      className="marquee relative overflow-hidden"
+      data-paused={paused}
+    >
+      <div className="bg-white py-8">
         <Row />
       </div>
-      <div className="py-6">
+      <div className="py-8">
         <Row reverse />
       </div>
       <button
@@ -43,6 +47,6 @@ export default function SkillMarquee() {
       >
         {paused ? "Play" : "Pause"}
       </button>
-    </div>
+    </section>
   );
 }

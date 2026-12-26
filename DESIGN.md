@@ -60,8 +60,8 @@ components/
   Hero.tsx          "use client" (spotlight)
   SkillMarquee.tsx
   Projects.tsx
-  ProjectCard.tsx   "use client" (tilt)
-  Certificates.tsx  "use client" (dialog, ikon mata di tiap baris)
+  ProjectCard.tsx   "use client" (bingkai mengikuti kursor)
+  Certificates.tsx  "use client" (dialog)
   Footer.tsx
   Reveal.tsx        "use client" (muncul saat scroll)
 data/
@@ -74,10 +74,11 @@ public/images/      proyek dan sertifikat
 |---|---|
 | Spotlight kursor | lingkaran putih 280px, `mix-blend-mode: difference`, di atas konten (`z-20`, `pointer-events-none`) agar membalik warna teks, hanya di hero |
 | Nama masuk | naik dari bawah 1,1s, baris kedua delay 0,14s |
-| Outline nama | isi hitam (`-webkit-text-fill-color`) + stroke putih 3px dengan `paint-order: stroke fill` agar garis tidak tumpang tindih; terisi putih saat hover, 0,5s |
+| Outline nama | isi hitam (`-webkit-text-fill-color`) + stroke putih 3px dengan `paint-order: stroke fill`; saat nama di-hover lapisan putih menyapu dari kiri (`clip-path`) 0,55s lalu menghilang kembali saat kursor pergi |
+| Scroll antar section | `scroll-behavior: smooth` untuk tautan anchor navbar, dengan `scroll-padding-top` 5rem; dimatikan saat `prefers-reduced-motion` |
 | Marquee | 2 baris berlawanan arah, 70s linear |
-| Tilt proyek | rotasi 3D maks. ±5°, gambar zoom 1.07 |
-| Baris sertifikat | latar putih naik dari bawah 0,4s, teks jadi hitam; ikon mata SVG `currentColor` dalam lingkaran 44px di sebelah tahun |
+| Bingkai proyek | bingkai berjarak dengan garis tepi; bingkai miring mengikuti kursor (rotasi maks. ±5°) dan terangkat 2px saat hover, foto diam di dalamnya |
+| Baris sertifikat | latar putih naik dari bawah 0,4s, teks jadi hitam; thumbnail berbingkai rasio 3:2 |
 | Reveal | fade + geser 40px, 0,8s, sekali saja |
 | Tombol | isi terbalik saat hover |
 
@@ -101,7 +102,7 @@ public/images/      proyek dan sertifikat
 
 ## 9. Responsif dan aksesibilitas
 - Di bawah 720px proyek menjadi satu kolom.
-- Spotlight dan tilt hanya untuk `pointer: fine`.
+- Spotlight dan gerak bingkai proyek hanya untuk `pointer: fine` dan mati saat `prefers-reduced-motion`.
 - Hormati `prefers-reduced-motion`: matikan animasi dan transisi.
 - Fokus keyboard terlihat, semua gambar punya `alt`, dialog bisa ditutup dengan Esc.
 - Konten tetap terlihat jika JavaScript gagal dimuat.

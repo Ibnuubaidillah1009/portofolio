@@ -60,9 +60,12 @@ export default function Hero() {
           <span className="name-line">
             <span>{name.first}</span>
           </span>
-          <span className="name-line">
-            <span className="name-outline">{name.last}</span>
-          </span>
+            <span className="name-outline">
+              <span>{name.last}</span>
+              <span className="name-outline-fill" aria-hidden="true">
+                {name.last}
+              </span>
+            </span>
         </h1>
 
         <div className="hero-text">

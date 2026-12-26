@@ -18,6 +18,7 @@
 html {
   background: var(--color-black);
   scroll-padding-top: 5rem;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -78,15 +79,29 @@ body {
 }
 
 .name-outline {
+  position: relative;
+  display: block;
   color: var(--color-white);
   -webkit-text-fill-color: var(--color-black);
   -webkit-text-stroke: 3px var(--color-white);
   paint-order: stroke fill;
-  transition: -webkit-text-fill-color 0.5s ease;
 }
 
-.name-outline:hover {
+.name-outline-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--color-white);
   -webkit-text-fill-color: var(--color-white);
+  -webkit-text-stroke: 3px var(--color-white);
+  paint-order: stroke fill;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-name:hover .name-outline-fill,
+.name-outline:hover .name-outline-fill {
+  clip-path: inset(0 0 0 0);
 }
 
 /* ---------- marquee ---------- */
@@ -200,27 +215,24 @@ body {
 /* ---------- project card tilt ---------- */
 .tilt {
   display: block;
-  overflow: hidden;
   transition:
-    transform 0.3s ease,
+    transform 0.2s ease-out,
     border-color 0.3s ease;
+  will-change: transform;
 }
 
-.tilt:hover {
+.tilt:hover,
+.tilt:focus-visible {
   transform: translateY(-2px);
   border-color: var(--color-gray-mid);
 }
 
 .tilt-inner {
-  transition: transform 0.35s ease;
+  overflow: hidden;
 }
 
 .tilt img {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.tilt:hover img {
-  transform: scale(1.07);
+  display: block;
 }
 
 /* ---------- certificate rows ---------- */
@@ -290,5 +302,9 @@ dialog::backdrop {
 
   .marquee-track {
     animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }

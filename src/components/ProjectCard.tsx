@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { Project } from "@/data/portfolio";
 
 export default function ProjectCard({
@@ -11,39 +11,47 @@ export default function ProjectCard({
   project: Project;
   flipped: boolean;
 }) {
-  const inner = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLAnchorElement>(null);
+  const raf = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const onMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    const el = inner.current;
-    if (!el) return;
+    const box = frame.current;
+    if (!box) return;
     if (
       !window.matchMedia("(pointer: fine)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       return;
     }
-    const r = e.currentTarget.getBoundingClientRect();
+    const r = box.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
-    // DESIGN.md: tilt at most +-5 degrees
-    el.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg)`;
+    cancelAnimationFrame(raf.current);
+    raf.current = requestAnimationFrame(() => {
+      // the frame tilts toward the pointer (max +-5 degrees)
+      box.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-2px)`;
+    });
   };
 
   const onLeave = () => {
-    if (inner.current) inner.current.style.transform = "";
+    cancelAnimationFrame(raf.current);
+    if (frame.current) frame.current.style.transform = "";
   };
 
   return (
     <article className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
       <a
+        ref={frame}
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className={`tilt border border-line ${flipped ? "md:order-2" : ""}`}
+        className={`tilt border border-line bg-black p-2 md:p-3 ${flipped ? "md:order-2" : ""}`}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
       >
-        <div ref={inner} className="tilt-inner">
+        <div className="tilt-inner">
           <Image
             src={project.image}
             alt={project.alt}

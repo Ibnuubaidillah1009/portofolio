@@ -12,7 +12,7 @@ export default function Projects() {
       ref={ref}
       id="work"
       aria-labelledby="work-h"
-      className="reveal flex min-h-svh flex-col justify-center py-24 md:py-30"
+      className="reveal py-24 md:py-30"
     >
       <div className="wrap">
         <h2
