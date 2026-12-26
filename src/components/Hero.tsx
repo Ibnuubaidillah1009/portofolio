@@ -49,7 +49,7 @@ export default function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[var(--mx,50%)] top-[var(--my,50%)] -z-10 hidden h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference opacity-[var(--spot,0)] transition-opacity duration-300 [@media(pointer:fine)]:block"
+        className="pointer-events-none absolute left-[var(--mx,50%)] top-[var(--my,50%)] z-20 hidden h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference opacity-[var(--spot,0)] transition-opacity duration-300 [@media(pointer:fine)]:block"
       />
 
       <div className="wrap py-24">
@@ -65,17 +65,20 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="mt-8 max-w-[46ch] text-[17px] leading-[1.7] text-gray-light">
-          {heroText}
-        </p>
+        <div className="hero-text">
+          <p className="mt-8 max-w-[46ch] text-[17px] leading-[1.7] text-gray-light">
+            {heroText}
+          </p>
 
-        <a
-          href="#work"
-          className="btn-invert mt-10 inline-flex items-center gap-3 border border-white px-7 py-3.5 text-sm font-medium"
-        >
-          See my work
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+          <a
+            href="#work"
+            className="btn-invert mt-10 inline-flex items-center gap-3 border border-white px-7 py-3.5 text-sm font-medium"
+          >
+            See my work
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
       </div>
     </section>
   );

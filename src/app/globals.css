@@ -37,16 +37,11 @@ body {
   outline-offset: 4px;
 }
 
-img {
-  filter: grayscale(1);
-}
-
 /* the page's one container: max 1100px, 24px gutters, left aligned (DESIGN.md §5) */
 .wrap {
-  width: 100%;
-  max-width: 1100px;
+  /* 24px gutters on each side, 1100px of content: content sits on the container lines */
+  width: min(100% - 48px, 1100px);
   margin-inline: auto;
-  padding-inline: 24px;
 }
 
 /* ---------- hero name: the longest word ("Ubaidillah") is 7.67x the font size,
@@ -60,6 +55,7 @@ img {
   from {
     transform: translateY(110%);
   }
+
   to {
     transform: translateY(0);
   }
@@ -72,21 +68,20 @@ img {
   margin-inline: -2px;
 }
 
-.name-line > span {
+.name-line>span {
   display: block;
   animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.name-line:nth-child(2) > span {
+.name-line:nth-child(2)>span {
   animation-delay: 0.14s;
 }
 
-/* outline name fills white on hover; the fill is black (not transparent)
-   so the letters always count as rendered text */
 .name-outline {
   color: var(--color-white);
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-white);
+  -webkit-text-fill-color: var(--color-black);
+  -webkit-text-stroke: 3px var(--color-white);
+  paint-order: stroke fill;
   transition: -webkit-text-fill-color 0.5s ease;
 }
 
@@ -99,6 +94,7 @@ img {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -168,8 +164,9 @@ img {
 
 .outline-text {
   color: var(--color-white);
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1px var(--color-white);
+  -webkit-text-fill-color: var(--color-black);
+  -webkit-text-stroke: 2px var(--color-white);
+  paint-order: stroke fill;
 }
 
 /* ---------- reveal on scroll: only armed once the script runs ---------- */
@@ -277,6 +274,7 @@ dialog::backdrop {
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

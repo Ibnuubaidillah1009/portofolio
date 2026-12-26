@@ -18,7 +18,7 @@ Rombak total portofolio menjadi clean, elegan, dan hidup, hanya dengan hitam dan
 | `gray-mid` | `#888888` | keterangan kecil |
 | `line` | `#333333` | garis pemisah |
 
-Tidak ada warna lain, gradasi dekoratif, atau glow. Semua gambar `grayscale`.
+Tidak ada warna lain, gradasi dekoratif, atau glow. Semua elemen UI tetap hitam-putih. Foto proyek dan sertifikat tetap berwarna (tanpa `grayscale`).
 
 ## 4. Tipografi
 | Elemen | Font | Ukuran | Catatan |
@@ -61,7 +61,7 @@ components/
   SkillMarquee.tsx
   Projects.tsx
   ProjectCard.tsx   "use client" (tilt)
-  Certificates.tsx  "use client" (dialog)
+  Certificates.tsx  "use client" (dialog, ikon mata di tiap baris)
   Footer.tsx
   Reveal.tsx        "use client" (muncul saat scroll)
 data/
@@ -72,12 +72,12 @@ public/images/      proyek dan sertifikat
 ## 7. Efek
 | Efek | Detail |
 |---|---|
-| Spotlight kursor | lingkaran putih 280px, `mix-blend-mode: difference`, hanya di hero |
+| Spotlight kursor | lingkaran putih 280px, `mix-blend-mode: difference`, di atas konten (`z-20`, `pointer-events-none`) agar membalik warna teks, hanya di hero |
 | Nama masuk | naik dari bawah 1,1s, baris kedua delay 0,14s |
-| Outline nama | terisi putih saat hover, 0,5s |
+| Outline nama | isi hitam (`-webkit-text-fill-color`) + stroke putih 3px dengan `paint-order: stroke fill` agar garis tidak tumpang tindih; terisi putih saat hover, 0,5s |
 | Marquee | 2 baris berlawanan arah, 70s linear |
 | Tilt proyek | rotasi 3D maks. ±5°, gambar zoom 1.07 |
-| Baris sertifikat | latar putih naik dari bawah 0,4s, teks jadi hitam |
+| Baris sertifikat | latar putih naik dari bawah 0,4s, teks jadi hitam; ikon mata SVG `currentColor` dalam lingkaran 44px di sebelah tahun |
 | Reveal | fade + geser 40px, 0,8s, sekali saja |
 | Tombol | isi terbalik saat hover |
 

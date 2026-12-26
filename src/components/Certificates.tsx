@@ -25,7 +25,7 @@ export default function Certificates() {
       ref={ref}
       id="certificates"
       aria-labelledby="certificates-h"
-      className="reveal flex min-h-svh flex-col justify-center py-24 md:py-30"
+      className="reveal py-24 md:py-30"
     >
       <div className="wrap">
         <h2
@@ -41,9 +41,17 @@ export default function Certificates() {
               <button
                 type="button"
                 onClick={() => open(cert)}
-                className="cert-row flex w-full items-baseline justify-between gap-6 px-2 py-6 text-left"
+                className="cert-row flex w-full items-center gap-5 py-5 text-left md:gap-8"
               >
-                <span className="min-w-0">
+                <Image
+                  src={cert.image}
+                  alt=""
+                  width={cert.width}
+                  height={cert.height}
+                  sizes="96px"
+                  className="h-16 w-24 shrink-0 object-cover md:h-20 md:w-32"
+                />
+                <span className="min-w-0 flex-1">
                   <span className="block font-display text-xl font-bold leading-tight md:text-2xl">
                     {cert.title}
                   </span>
@@ -51,8 +59,21 @@ export default function Certificates() {
                     {cert.issuer}
                   </span>
                 </span>
-                <span className="cert-meta shrink-0 text-sm text-gray-mid">
+                <span className="cert-meta flex shrink-0 items-center gap-4 text-sm text-gray-mid">
                   {cert.year}
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-current">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    >
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </span>
                 </span>
               </button>
             </li>
