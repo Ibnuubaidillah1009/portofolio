@@ -1,84 +1,296 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0a0a0f;
-  --foreground: #f5f5f7;
-  --accent: #8b5cf6;
-  --accent-light: #a78bfa;
-  --accent-secondary: #6366f1;
+@theme inline {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-light: #bbbbbb;
+  --color-gray-mid: #888888;
+  --color-line: #333333;
+
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --color-accent: var(--accent);
-  --color-accent-light: var(--accent-light);
-  --color-accent-secondary: var(--accent-secondary);
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-black);
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Smooth scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.3);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.5);
+::selection {
+  background: var(--color-white);
+  color: var(--color-black);
 }
 
-/* Glassmorphism card */
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
-.glass-hover:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(139, 92, 246, 0.2);
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.05);
+img {
+  filter: grayscale(1);
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #818cf8 100%);
-  -webkit-background-clip: text;
+/* the page's one container: max 1100px, 24px gutters, left aligned (DESIGN.md §5) */
+.wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ---------- hero name: the longest word ("Ubaidillah") is 7.67x the font size,
+   so cap it by the container or it runs off the right edge at 1440 and 375. */
+.hero-name {
+  font-size: min(11.5vw, 148px, calc((min(1100px, 100vw) - 48px) / 7.67));
+}
+
+/* ---------- entrance: hero name rises, no JS needed ---------- */
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.name-line {
+  display: block;
+  overflow: hidden;
+  padding-inline: 2px;
+  margin-inline: -2px;
+}
+
+.name-line > span {
+  display: block;
+  animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.name-line:nth-child(2) > span {
+  animation-delay: 0.14s;
+}
+
+/* outline name fills white on hover; the fill is black (not transparent)
+   so the letters always count as rendered text */
+.name-outline {
+  color: var(--color-white);
   -webkit-text-fill-color: transparent;
-  background-clip: text;
+  -webkit-text-stroke: 1.5px var(--color-white);
+  transition: -webkit-text-fill-color 0.5s ease;
 }
 
-/* Animated gradient blob */
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(30px, -50px) scale(1.1); }
-  50% { transform: translate(-20px, 20px) scale(0.9); }
-  75% { transform: translate(20px, 40px) scale(1.05); }
+.name-outline:hover {
+  -webkit-text-fill-color: var(--color-white);
 }
 
-.animate-blob {
-  animation: blob 8s ease-in-out infinite;
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 70s linear infinite;
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+.marquee-track--reverse {
+  animation-direction: reverse;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+/* the nav's underline draws in on hover */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* text links: the underline draws in from the left on hover */
+.link-draw {
+  position: relative;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.55rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.28);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.outline-text {
+  color: var(--color-white);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px var(--color-white);
+}
+
+/* ---------- reveal on scroll: only armed once the script runs ---------- */
+.reveal.reveal-armed {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.reveal-armed.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* keyboard focus must never land on something still hidden */
+.reveal.reveal-armed:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* no JS at all: nothing is armed, so everything shows */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- project card tilt ---------- */
+.tilt {
+  display: block;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.tilt:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-gray-mid);
+}
+
+.tilt-inner {
+  transition: transform 0.35s ease;
+}
+
+.tilt img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tilt:hover img {
+  transform: scale(1.07);
+}
+
+/* ---------- certificate rows ---------- */
+.cert-row {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cert-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-white);
+  transform: translateY(101%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cert-row:hover::before,
+.cert-row:focus-visible::before {
+  transform: translateY(0);
+}
+
+.cert-row:hover,
+.cert-row:focus-visible {
+  color: var(--color-black);
+}
+
+.cert-row:hover .cert-meta,
+.cert-row:focus-visible .cert-meta {
+  color: var(--color-black);
+}
+
+/* ---------- buttons: fill inverts on hover ---------- */
+.btn-invert {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn-invert:hover {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* ---------- dialog ---------- */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal.reveal-armed {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track {
+    animation: none;
   }
 }

@@ -1,69 +1,81 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { heroText, name } from "@/data/portfolio";
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (
+      !window.matchMedia("(pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    };
+    const enter = () => el.style.setProperty("--spot", "1");
+    const leave = () => el.style.setProperty("--spot", "0");
+
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
   return (
-    <section id="home" className="min-h-screen flex items-center relative overflow-hidden py-20 md:py-0">
-      {/* Animated gradient mesh blobs */}
-      <div className="absolute top-1/4 left-1/4 w-72 md:w-96 h-72 md:h-96 bg-violet-600/20 rounded-full blur-3xl animate-blob" />
-      <div className="absolute top-1/3 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-indigo-600/15 rounded-full blur-3xl animate-blob animation-delay-2000" />
-      <div className="absolute bottom-1/4 left-1/3 w-72 md:w-96 h-72 md:h-96 bg-purple-600/10 rounded-full blur-3xl animate-blob animation-delay-4000" />
+    <section
+      ref={ref}
+      aria-labelledby="hero-h"
+      className="hero relative isolate flex min-h-svh items-center overflow-hidden pt-16"
+      data-enter=""
+      style={{ ["--spot" as string]: 0 }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[var(--mx,50%)] top-[var(--my,50%)] -z-10 hidden h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference opacity-[var(--spot,0)] transition-opacity duration-300 [@media(pointer:fine)]:block"
+      />
 
-      <div className="container mx-auto px-5 md:px-8 lg:px-12 flex flex-col md:flex-row items-center gap-10 lg:gap-20 relative z-10">
-
-        {/* Profile Photo */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="flex-shrink-0"
+      <div className="wrap py-24">
+        <h1
+          id="hero-h"
+          className="hero-name font-display font-extrabold leading-[0.88] tracking-[-0.04em]"
         >
-          <div className="relative">
-            {/* Gradient ring */}
-            <div className="absolute -inset-1 bg-gradient-to-br from-violet-500 via-indigo-500 to-purple-600 rounded-full blur-sm opacity-70" />
-            <div className="relative w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-[#0a0a0f] ring-1 ring-white/10">
-              <Image
-                src="/images/Profile.jpeg"
-                alt="Ibnu Ubaidillah - Frontend Developer Profile Picture"
-                fill
-                sizes="(max-width: 768px) 192px, (max-width: 1024px) 256px, 320px"
-                priority
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Introduction */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-          className="flex flex-col text-center md:text-left flex-1"
-        >
-          <span className="text-xs md:text-sm text-violet-400 font-semibold tracking-[0.2em] uppercase mb-4">
-            Software Engineering Student
+          <span className="name-line">
+            <span>{name.first}</span>
           </span>
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
-            Hi, I&apos;m{" "}
-            <span className="gradient-text">Ibnu Ubaidillah</span>
-          </h1>
-          <p className="text-base md:text-lg text-neutral-400 leading-relaxed max-w-xl mb-8">
-            I&apos;m currently an 11th-grade Software Engineering (PPLG) student at SMKN 1 Bangil.
-            I am passionate about writing clean code, building intuitive user interfaces, and continuously learning new technologies to solve real-world problems. Let&apos;s build something exceptional together.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-            <a href="#projects" className="px-7 py-3 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-medium hover:shadow-lg hover:shadow-violet-500/25 transition-all duration-300 text-sm">
-              View Projects
-            </a>
-            <a href="#contact" className="px-7 py-3 rounded-full glass glass-hover text-white font-medium transition-all duration-300 text-sm">
-              Contact Me
-            </a>
-          </div>
-        </motion.div>
+          <span className="name-line">
+            <span className="name-outline">{name.last}</span>
+          </span>
+        </h1>
 
+        <p className="mt-8 max-w-[46ch] text-[17px] leading-[1.7] text-gray-light">
+          {heroText}
+        </p>
+
+        <a
+          href="#work"
+          className="btn-invert mt-10 inline-flex items-center gap-3 border border-white px-7 py-3.5 text-sm font-medium"
+        >
+          See my work
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </section>
   );

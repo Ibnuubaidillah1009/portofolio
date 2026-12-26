@@ -1,39 +1,53 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Manrope, Syne } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-syne",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-manrope",
+});
 
 export const metadata: Metadata = {
-  title: "Ibnu Ubaidillah | Software Engineering Student",
-  description: "I'm Ibnu Ubaidillah, an 11th-grade Software Engineering (PPLG) student at SMKN 1 Bangil. Explore my modern web portfolio, projects, skills, and certificates.",
-  keywords: ["Ibnu Ubaidillah", "Frontend Developer", "Web Designer", "Software Engineering Student", "Next.js", "React", "SMKN 1 Bangil"],
+  title: "Ibnu Ubaidillah: Web Apps, Clean Code, Easy Interfaces",
+  description:
+    "Software Engineering student at SMKN 1 Bangil building web apps with clean code and interfaces that are easy to use.",
   openGraph: {
-    title: "Ibnu Ubaidillah | Software Engineer Student",
-    description: "I'm Ibnu Ubaidillah, passionate about writing clean code and building intuitive user interfaces.",
+    title: "Ibnu Ubaidillah: Web Apps, Clean Code, Easy Interfaces",
+    description:
+      "Software Engineering student at SMKN 1 Bangil. Projects, certificates, and contact.",
     url: "https://ibnuubaidillah.com",
-    siteName: "Ibnu Ubaidillah Portfolio",
+    siteName: "Ibnu Ubaidillah",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ibnu Ubaidillah | Software Engineer Student",
-    description: "Explore my modern web portfolio, projects, skills, and certificates.",
+    title: "Ibnu Ubaidillah: Web Apps, Clean Code, Easy Interfaces",
+    description:
+      "Software Engineering student at SMKN 1 Bangil. Projects, certificates, and contact.",
   },
+  other: {
+    "page-type": "software",
+    "site-kind": "software",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.variable} font-sans antialiased min-h-screen flex flex-col selection:bg-violet-500/30 selection:text-white`}
-      >
-        {children}
-      </body>
+    <html lang="en" data-type="software" className={`${syne.variable} ${manrope.variable}`}>
+      <body className="bg-black font-body text-white antialiased">{children}</body>
     </html>
   );
 }
