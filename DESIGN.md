@@ -64,9 +64,11 @@ components/
   Certificates.tsx  "use client" (dialog)
   Footer.tsx
   Reveal.tsx        "use client" (muncul saat scroll)
+  WelcomeVoice.tsx  "use client" (sapaan suara kunjungan pertama)
 data/
   portfolio.ts      skills, projects, certificates, links
 public/images/      proyek dan sertifikat
+public/audio/       welcome.mp3 (id), welcome-en.mp3 (en)
 ```
 
 ## 7. Efek
@@ -90,7 +92,7 @@ public/images/      proyek dan sertifikat
 **Proyek:**
 1. Mosque finance manager: Next.js, Tailwind CSS, Supabase (bersama Sahrul Ramadhan Hardiansyah). https://github.com/SahrulRamadhanHardiansyah/masjid-app
 2. School library system: Laravel, Tailwind CSS, MySQL. https://github.com/Ibnuubaidillah1009/Tugas-Sistem-Perpustakaan2
-3. Plants vs Zombies (tugas LKS): HTML, CSS, JavaScript. https://github.com/Ibnuubaidillah1009/Plant-VS-Zombie-LKS
+3. Plants vs Zombies (tugas LKS): HTML, CSS, JavaScript. https://github.com/Ibnuubaidillah1009/Plant-VS-Zombie-LKS — live demo: https://plant-vs-zombie-lks.vercel.app (tombol "Try the game", bingkai gambar juga mengarah ke demo)
 
 **Sertifikat (urutan tampil):**
 1. Medallion for Excellence, LKS Web Technologies Provinsi Jawa Timur, 2026

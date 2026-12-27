@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { skills } from "@/data/portfolio";
 
 function Row({ reverse }: { reverse?: boolean }) {
@@ -24,29 +21,15 @@ function Row({ reverse }: { reverse?: boolean }) {
   );
 }
 
-export default function SkillMarquee() {
-  const [paused, setPaused] = useState(false);
-
+export default function SkillMarquee({ label }: { label: string }) {
   return (
-    <section
-      aria-label="Skills"
-      className="marquee relative overflow-hidden"
-      data-paused={paused}
-    >
+    <section aria-label={label} className="marquee relative overflow-hidden">
       <div className="bg-white py-8">
         <Row />
       </div>
       <div className="py-8">
         <Row reverse />
       </div>
-      <button
-        type="button"
-        onClick={() => setPaused((p) => !p)}
-        aria-pressed={paused}
-        className="btn-invert absolute bottom-0 right-0 z-10 min-h-11 border-l border-t border-line bg-black px-3 text-xs uppercase tracking-widest text-white"
-      >
-        {paused ? "Play" : "Pause"}
-      </button>
     </section>
   );
 }

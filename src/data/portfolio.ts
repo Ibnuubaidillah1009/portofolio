@@ -1,31 +1,30 @@
-export type Project = {
-  title: string;
-  description: string;
+export type ProjectId = "mosque" | "library" | "pvz" | "nesaba";
+
+export type ProjectMedia = {
+  id: ProjectId;
   image: string;
   width: number;
   height: number;
-  alt: string;
   tags: string[];
-  link: string;
+  link?: string;
+  live?: string;
+  detailHref?: string;
 };
 
-export type Certificate = {
-  title: string;
-  issuer: string;
+export type CertificateId = "medallion" | "district" | "ubig-province" | "ubig-2025";
+
+export type CertificateMedia = {
+  id: CertificateId;
   year: string;
   image: string;
   width: number;
   height: number;
-  alt: string;
 };
 
 export const name = {
   first: "Ibnu",
   last: "Ubaidillah",
 };
-
-export const heroText =
-  "I'm a Software Engineering student at SMKN 1 Bangil. I build web apps with clean code and interfaces that are easy to use.";
 
 export const skills = [
   "HTML",
@@ -44,78 +43,80 @@ export const skills = [
   "VS Code",
 ];
 
-export const projects: Project[] = [
-  {
-    title: "Mosque finance manager",
-    description:
-      "A web app for recording mosque finances, from donations and zakat to spending. Built with Sahrul Ramadhan Hardiansyah.",
-    image: "/images/Project-1.png",
-    width: 1919,
-    height: 1079,
-    alt: "Screenshot of the mosque finance manager dashboard",
-    tags: ["Next.js", "Tailwind CSS", "Supabase"],
-    link: "https://github.com/SahrulRamadhanHardiansyah/masjid-app",
-  },
-  {
-    title: "School library system",
-    description:
-      "A library system for SMKN 1 Bangil, built as a class assignment with the Laravel framework.",
-    image: "/images/project-2.png",
-    width: 1850,
-    height: 850,
-    alt: "Screenshot of the school library system",
-    tags: ["Laravel", "Tailwind CSS", "MySQL"],
-    link: "https://github.com/Ibnuubaidillah1009/Tugas-Sistem-Perpustakaan2",
-  },
-  {
-    title: "Plants vs Zombies",
-    description:
-      "A Plants vs Zombies game in plain HTML, CSS, and JavaScript, made for the LKS Web Technologies task.",
-    image: "/images/project-3.png",
-    width: 1247,
-    height: 753,
-    alt: "Screenshot of the Plants vs Zombies game",
-    tags: ["HTML", "CSS", "JavaScript"],
-    link: "https://github.com/Ibnuubaidillah1009/Plant-VS-Zombie-LKS",
-  },
+const mosqueProject: ProjectMedia = {
+  id: "mosque",
+  image: "/images/Project-1.png",
+  width: 1919,
+  height: 1079,
+  tags: ["Next.js", "Tailwind CSS", "Supabase"],
+  link: "https://github.com/SahrulRamadhanHardiansyah/masjid-app",
+};
+
+const libraryProject: ProjectMedia = {
+  id: "library",
+  image: "/images/project-2.png",
+  width: 1850,
+  height: 850,
+  tags: ["Laravel", "Tailwind CSS", "MySQL"],
+  link: "https://github.com/Ibnuubaidillah1009/Tugas-Sistem-Perpustakaan2",
+};
+
+const pvzProject: ProjectMedia = {
+  id: "pvz",
+  image: "/images/project-3.png",
+  width: 1247,
+  height: 753,
+  tags: ["HTML", "CSS", "JavaScript"],
+  link: "https://github.com/Ibnuubaidillah1009/Plant-VS-Zombie-LKS",
+  live: "https://plant-vs-zombie-lks.vercel.app",
+};
+
+const nesabaProject: ProjectMedia = {
+  id: "nesaba",
+  image: "/images/project-4.png",
+  width: 1903,
+  height: 937,
+  tags: ["Laravel 13", "React.js", "TypeScript", "MySQL"],
+  detailHref: "/projects/nesaba-attendance-system",
+};
+
+export const projects: ProjectMedia[] = [
+  mosqueProject,
+  libraryProject,
+  pvzProject,
+  nesabaProject,
 ];
 
-export const certificates: Certificate[] = [
+export const nesabaAttendance = nesabaProject;
+
+export const certificates: CertificateMedia[] = [
   {
-    title: "Medallion for Excellence",
-    issuer: "LKS Web Technologies, Provinsi Jawa Timur",
+    id: "medallion",
     year: "2026",
     image: "/images/cert-4.jpeg",
     width: 1080,
     height: 769,
-    alt: "Certificate: Medallion for Excellence, LKS Web Technologies Provinsi Jawa Timur, 2026",
   },
   {
-    title: "Juara 2",
-    issuer: "LKS Web Technologies, tingkat kabupaten",
+    id: "district",
     year: "2026",
     image: "/images/cert-1.jpeg",
     width: 1080,
     height: 770,
-    alt: "Certificate: Juara 2 LKS Web Technologies tingkat kabupaten, 2026",
   },
   {
-    title: "UBIG Bootcamp Web Technologies",
-    issuer: "Tingkat provinsi",
+    id: "ubig-province",
     year: "2026",
     image: "/images/cert-3.png",
     width: 2410,
     height: 1760,
-    alt: "Certificate: UBIG Bootcamp Web Technologies tingkat provinsi, 2026",
   },
   {
-    title: "UBIG Bootcamp Web Technologies",
-    issuer: "UBIG",
+    id: "ubig-2025",
     year: "2025",
     image: "/images/cert-2.png",
     width: 1536,
     height: 1024,
-    alt: "Certificate: UBIG Bootcamp Web Technologies, 2025",
   },
 ];
 

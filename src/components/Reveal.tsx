@@ -5,7 +5,6 @@ import { useEffect, useRef } from "react";
 /**
  * Fade + 40px rise, once, on first intersection.
  * The class is only armed from JS, so without scripts the content is fully visible.
- * A failsafe timer reveals it anyway if the observer never reports back.
  */
 export default function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -14,7 +13,10 @@ export default function useReveal<T extends HTMLElement>() {
     const el = ref.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
       el.classList.add("is-in");
       return;
     }
@@ -22,13 +24,10 @@ export default function useReveal<T extends HTMLElement>() {
     el.classList.add("reveal-armed");
 
     const show = () => el.classList.add("is-in");
-    const failsafe = window.setTimeout(show, 2500);
-
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            window.clearTimeout(failsafe);
             show();
             io.unobserve(el);
           }
@@ -39,7 +38,6 @@ export default function useReveal<T extends HTMLElement>() {
     io.observe(el);
 
     return () => {
-      window.clearTimeout(failsafe);
       io.disconnect();
     };
   }, []);
