@@ -74,8 +74,8 @@ const pvzProject: ProjectMedia = {
 const nesabaProject: ProjectMedia = {
   id: "nesaba",
   image: "/images/project-4.png",
-  width: 1903,
-  height: 937,
+  width: 2378,
+  height: 1203,
   tags: ["Laravel 13", "React.js", "TypeScript", "MySQL"],
   detailHref: "/projects/nesaba-attendance-system",
 };
